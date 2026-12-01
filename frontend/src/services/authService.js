@@ -44,3 +44,9 @@ export async function resetPassword(token, newPassword) {
 export function logout() {
   clearAccessToken();
 }
+export async function changePassword(currentPassword, newPassword) {
+  return apiRequest("/api/auth/change-password", {
+    method: "POST",
+    body: JSON.stringify({ currentPassword, newPassword })
+  });
+}

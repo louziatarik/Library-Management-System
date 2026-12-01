@@ -1,5 +1,6 @@
-
+﻿
 import { useState } from "react";
+import { changePassword } from "../services/authService";
 
 import {
   UserRound,
@@ -13,7 +14,9 @@ import {
   Settings,
   LockKeyhole,
   Info,
-  CalendarDays
+  CalendarDays,
+  Eye,
+  EyeOff
 } from "lucide-react";
 
 const demoStudent = {
@@ -69,6 +72,12 @@ export default function MyProfile({
   const [editName, setEditName] = useState("");
   const [editDepartment, setEditDepartment] = useState("");
   const [profileMessage, setProfileMessage] = useState(null);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPasswords, setShowPasswords] = useState(false);
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
+  const [passwordMessage, setPasswordMessage] = useState(null);
 
   const student = {
     ...demoStudent,
@@ -130,6 +139,48 @@ export default function MyProfile({
     });
   };
 
+  const handleChangePassword = async (event) => {
+    event.preventDefault();
+    setPasswordMessage(null);
+
+    if (newPassword.length < 8) {
+      setPasswordMessage({
+        type: "error",
+        text: "Your new password must contain at least 8 characters."
+      });
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setPasswordMessage({
+        type: "error",
+        text: "The new passwords do not match."
+      });
+      return;
+    }
+
+    setIsChangingPassword(true);
+
+    try {
+      const result = await changePassword(currentPassword, newPassword);
+
+      setPasswordMessage({
+        type: "success",
+        text: result.message || "Password changed successfully."
+      });
+
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+    } catch (error) {
+      setPasswordMessage({
+        type: "error",
+        text: error.message || "Could not change your password."
+      });
+    } finally {
+      setIsChangingPassword(false);
+    }
+  };
   const activeLoans = loans.filter(
     (loan) => loan.status === "Active"
   ).length;
@@ -403,29 +454,102 @@ export default function MyProfile({
           </div>
         </div>
 
-        <div className="border border-[#EEEAE4] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center gap-4">
-          <div className="w-11 h-11 bg-[#F7F5F0] rounded-xl flex items-center justify-center shrink-0">
-            <LockKeyhole size={21} className="text-[#625B55]" />
+        <form
+          onSubmit={handleChangePassword}
+          className="border border-[#EEEAE4] rounded-2xl p-5 space-y-5"
+        >
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h3 className="font-bold text-[#292929] text-sm">
+                Change Password
+              </h3>
+              <p className="text-xs text-[#85817B] mt-1">
+                Update your password to keep your account secure.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowPasswords(!showPasswords)}
+              className="flex items-center gap-2 text-xs font-semibold text-[#625B55] hover:text-[#292929]"
+            >
+              {showPasswords ? <EyeOff size={16} /> : <Eye size={16} />}
+              {showPasswords ? "Hide" : "Show"}
+            </button>
           </div>
 
-          <div className="flex-1">
-            <h3 className="font-bold text-[#292929] text-sm">
-              Change Password
-            </h3>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-xs font-semibold text-[#625B55] mb-2">
+                Current Password
+              </label>
+              <input
+                type={showPasswords ? "text" : "password"}
+                value={currentPassword}
+                onChange={(event) => setCurrentPassword(event.target.value)}
+                required
+                autoComplete="current-password"
+                placeholder="Enter your current password"
+                className="w-full border border-[#EEEAE4] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#625B55]"
+              />
+            </div>
 
-            <p className="text-xs text-[#85817B] mt-1">
-              Password management will be available after authentication is implemented.
-            </p>
+            <div>
+              <label className="block text-xs font-semibold text-[#625B55] mb-2">
+                New Password
+              </label>
+              <input
+                type={showPasswords ? "text" : "password"}
+                value={newPassword}
+                onChange={(event) => setNewPassword(event.target.value)}
+                required
+                minLength={8}
+                autoComplete="new-password"
+                placeholder="Enter your new password (at least 8 characters)"
+                className="w-full border border-[#EEEAE4] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#625B55]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-[#625B55] mb-2">
+                Confirm New Password
+              </label>
+              <input
+                type={showPasswords ? "text" : "password"}
+                value={confirmPassword}
+                onChange={(event) => setConfirmPassword(event.target.value)}
+                required
+                minLength={8}
+                autoComplete="new-password"
+                placeholder="Confirm your new password"
+                className="w-full border border-[#EEEAE4] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#625B55]"
+              />
+            </div>
           </div>
 
-          <button
-            disabled
-            title="Password management is not available in this prototype"
-            className="bg-[#F2F0EA] text-[#9B978F] px-5 py-3 rounded-xl text-xs font-semibold cursor-not-allowed"
-          >
-            Coming Soon
-          </button>
-        </div>
+          {passwordMessage && (
+            <div
+              role="status"
+              className={`rounded-xl px-4 py-3 text-sm ${
+                passwordMessage.type === "success"
+                  ? "bg-[#E9F4F0] text-[#276C64]"
+                  : "bg-red-50 text-red-600"
+              }`}
+            >
+              {passwordMessage.text}
+            </div>
+          )}
+
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={isChangingPassword}
+              className="bg-[#292929] text-white px-6 py-3 rounded-xl text-xs font-semibold hover:bg-[#454545] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isChangingPassword ? "Updating..." : "Update Password"}
+            </button>
+          </div>
+        </form>
       </section>
 
       {/* PROTOTYPE NOTICE */}
@@ -472,3 +596,5 @@ function InfoField({ icon: Icon, label, value }) {
     </div>
   );
 }
+
+

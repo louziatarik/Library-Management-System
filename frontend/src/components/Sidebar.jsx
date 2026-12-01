@@ -125,9 +125,15 @@ export default function Sidebar({
               </p>
             </div>
 
-            <button type="button" onClick={onLogout} title="Log out" aria-label="Log out" className="text-[#85817B] hover:text-red-600 transition-colors">
-              <LogOut size={18} />
-            </button>
+            <button
+  type="button"
+  onClick={onLogout}
+  title="Log out"
+  className="flex items-center gap-2 text-sm font-semibold text-[#85817B] hover:text-red-600 transition-colors"
+>
+  <LogOut size={18} />
+  <span>Log out</span>
+</button>
           </div>
         </div>
       </div>

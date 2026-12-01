@@ -193,6 +193,92 @@ app.get('/api/auth/me', authenticateToken, (req, res) => {
     );
 });
 
+// Change password for the authenticated user
+app.post('/api/auth/change-password', authenticateToken, async (req, res) => {
+    const { currentPassword, newPassword } = req.body || {};
+
+    if (!currentPassword || !newPassword) {
+        return res.status(400).json({
+            error: 'Current password and new password are required.'
+        });
+    }
+
+    if (typeof currentPassword !== 'string' || typeof newPassword !== 'string') {
+        return res.status(400).json({
+            error: 'Invalid password format.'
+        });
+    }
+
+    if (newPassword.length < 8) {
+        return res.status(400).json({
+            error: 'New password must contain at least 8 characters.'
+        });
+    }
+
+    db.get(
+        'SELECT user_id, password_hash FROM users WHERE user_id = ?',
+        [req.user.id],
+        async (err, user) => {
+            if (err) {
+                return res.status(500).json({
+                    error: 'Could not verify account.'
+                });
+            }
+
+            if (!user) {
+                return res.status(404).json({
+                    error: 'Account not found.'
+                });
+            }
+
+            try {
+                const passwordMatches = await bcrypt.compare(
+                    currentPassword,
+                    user.password_hash
+                );
+
+                if (!passwordMatches) {
+                    return res.status(401).json({
+                        error: 'Your current password is incorrect.'
+                    });
+                }
+
+                if (currentPassword === newPassword) {
+                    return res.status(400).json({
+                        error: 'Your new password must be different.'
+                    });
+                }
+
+                const newPasswordHash = await bcrypt.hash(newPassword, 12);
+
+                db.run(
+                    'UPDATE users SET password_hash = ? WHERE user_id = ?',
+                    [newPasswordHash, user.user_id],
+                    function (updateErr) {
+                        if (updateErr || this.changes === 0) {
+                            console.error('Password update failed:', updateErr?.message);
+
+                            return res.status(500).json({
+                                error: 'Could not update password.'
+                            });
+                        }
+
+                        return res.json({
+                            message: 'Password changed successfully.'
+                        });
+                    }
+                );
+            } catch (error) {
+                console.error('Change password error:', error.message);
+
+                return res.status(500).json({
+                    error: 'Could not change password.'
+                });
+            }
+        }
+    );
+});
+
 // Request password reset
 app.post('/api/auth/forgot-password', (req, res) => {
     const email = (req.body.email || '').trim().toLowerCase();

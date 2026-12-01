@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useState } from "react";
 import {
   useLocation,
@@ -834,6 +834,8 @@ if (isRoleSelection) {
         onHome={goHome}
         onLogin={openRoleSelection}
         onRegister={openCreateAccount}
+        user={demoUser}
+        onDashboard={() => navigate("/student/dashboard")}
         onViewDetails={(book) =>
           navigate(
             `/explore/books/${book.id}`
@@ -855,7 +857,9 @@ if (isRoleSelection) {
           onHome={goHome}
           onLogin={openRoleSelection}
           onRegister={openCreateAccount}
-          onViewDetails={(book) =>
+          user={demoUser}
+        onDashboard={() => navigate("/student/dashboard")}
+        onViewDetails={(book) =>
             navigate(
               `/explore/books/${book.id}`
             )
@@ -1121,4 +1125,5 @@ function AdminAccessMessage({
 }
 
 export default App;
+
 
