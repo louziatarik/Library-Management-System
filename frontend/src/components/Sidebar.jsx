@@ -23,6 +23,7 @@ export default function Sidebar({
   activePage,
   setActivePage,
   onGoHome,
+  onLogout,
 }) {
   return (
     <aside className="w-64 shrink-0 min-h-screen bg-white border-r border-[#EEEAE4] flex flex-col">
@@ -125,12 +126,14 @@ export default function Sidebar({
             </div>
 
             <button
-              disabled
-              title="Logout will be available after authentication is implemented"
-              className="text-[#B5B0AA] cursor-not-allowed"
-            >
-              <LogOut size={18} />
-            </button>
+  type="button"
+  onClick={onLogout}
+  title="Log out"
+  className="flex items-center gap-2 text-sm font-semibold text-[#85817B] hover:text-red-600 transition-colors"
+>
+  <LogOut size={18} />
+  <span>Log out</span>
+</button>
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Search,
   BookOpen,
@@ -155,6 +155,11 @@ export default function BookCatalogue({
   );
 
   const [sortBy, setSortBy] = useState("title-asc");
+  const [visibleCount, setVisibleCount] = useState(10);
+
+  useEffect(() => {
+    setVisibleCount(10);
+  }, [search, category, availability, sortBy]);
 
   // ----------------------------------
   // CATEGORIES
@@ -231,6 +236,8 @@ export default function BookCatalogue({
         return compare("title");
     }
   });
+
+  const visibleBooks = sortedBooks.slice(0, visibleCount);
 
   // ----------------------------------
   // CLEAR FILTERS
@@ -424,7 +431,7 @@ export default function BookCatalogue({
 
       {/* BOOK GRID */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-        {sortedBooks.map((book, index) => {
+        {visibleBooks.map((book, index) => {
           const originalIndex =
             books.findIndex(
               (item) => item.id === book.id
@@ -544,6 +551,29 @@ export default function BookCatalogue({
         })}
       </div>
 
+      {/* LOAD MORE */}
+      {filteredBooks.length > 0 && (
+        <div className="flex flex-col items-center gap-4 py-4">
+          <p className="text-sm text-[#85817B]">
+            Showing {visibleBooks.length} of {sortedBooks.length} books
+          </p>
+
+          {visibleCount < sortedBooks.length && (
+            <button
+              type="button"
+              onClick={() =>
+                setVisibleCount((current) =>
+                  Math.min(current + 10, sortedBooks.length)
+                )
+              }
+              className="flex items-center justify-center gap-2 rounded-xl border border-[#D3A843] bg-white px-8 py-3 text-sm font-semibold text-[#292929] transition hover:bg-[#F5C96A]"
+            >
+              Load More Books
+              <ArrowRight size={17} />
+            </button>
+          )}
+        </div>
+      )}
       {/* EMPTY STATE */}
       {filteredBooks.length === 0 && (
         <div className="rounded-[24px] border border-[#EEEAE4] bg-white px-6 py-16 text-center">

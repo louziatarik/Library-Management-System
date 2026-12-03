@@ -1,4 +1,4 @@
-
+﻿
 const STORAGE_KEY = "booknest_demo_accounts";
 
 // DEMO ONLY — not production authentication.
@@ -69,6 +69,20 @@ export function loginDemo({
   const normalizedEmail = email.trim().toLowerCase();
   const accounts = getAccounts();
 
+  // Local demo administrator account.
+  if (
+    role === "admin" &&
+    normalizedEmail === "admin@admin.com" &&
+    !accounts.some((item) => item.email === normalizedEmail)
+  ) {
+    accounts.push({
+      id: crypto.randomUUID(),
+      fullName: "BookNest Administrator",
+      email: normalizedEmail,
+      role: "admin",
+    });
+    saveAccounts(accounts);
+  }
   const account = accounts.find(
     (item) => item.email === normalizedEmail
   );
@@ -108,7 +122,7 @@ export function loginDemo({
 const SESSION_KEY = "booknest_demo_session";
 
 export function saveDemoSession(user) {
-  if (!user || user.role !== "student") {
+  if (!user || !["student", "admin"].includes(user.role)) {
     return;
   }
 
@@ -131,7 +145,7 @@ export function getDemoSession() {
 
     const session = JSON.parse(saved);
 
-    if (!session || session.role !== "student") {
+    if (!session || !["student", "admin"].includes(session.role)) {
       return null;
     }
 
@@ -140,7 +154,7 @@ export function getDemoSession() {
       (item) =>
         item.id === session.id &&
         item.email === session.email &&
-        item.role === "student"
+        item.role === session.role
     );
 
     return account || null;
@@ -198,3 +212,5 @@ export function updateStudentProfile(studentId, changes) {
 
   return { user: updatedAccount };
 }
+
+

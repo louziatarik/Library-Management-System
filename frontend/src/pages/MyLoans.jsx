@@ -10,7 +10,7 @@ import {
   Info,
 } from "lucide-react";
 
-import { books } from "../data/books";
+
 
 // ----------------------------------
 // TEMPORARY DEMO LOANS
@@ -75,10 +75,9 @@ const demoLoans = [
 // REAL BOOK COVER COMPONENT
 // ----------------------------------
 
-function LoanBookCover({ loan }) {
+function LoanBookCover({ loan, books = [] }) {
   const [imageFailed, setImageFailed] = useState(false);
 
-  // Find the matching book using ID or title.
   const matchingBook = books.find(
     (book) =>
       (loan.bookId != null &&
@@ -98,30 +97,88 @@ function LoanBookCover({ loan }) {
 
   return (
     <div
-      style={{
-        backgroundColor: loan.color || "#A9D7D0",
-      }}
-      className="flex h-24 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl p-2"
+      className="book-3d-scene relative flex h-24 w-20 shrink-0 items-center justify-center overflow-visible rounded-xl"
+      style={{ backgroundColor: loan.color || "#A9D7D0" }}
     >
-      {coverUrl && !imageFailed ? (
-        <img
-          src={coverUrl}
-          alt={`Cover of ${loan.title}`}
-          loading="lazy"
-          onError={() => setImageFailed(true)}
-          className="max-h-full max-w-full object-contain rounded-sm shadow-md"
+      <div
+        className="pointer-events-none absolute bottom-1 h-3 w-14 rounded-full bg-black/25 blur-md"
+        aria-hidden="true"
+      />
+
+      <div
+        className="book-3d relative h-[82px] w-[60px] transition-transform duration-500 ease-out"
+        style={{
+          transformStyle: "preserve-3d",
+          transform: "rotateY(-24deg) rotateX(5deg)",
+          filter: "drop-shadow(7px 8px 5px rgba(0,0,0,0.25))",
+        }}
+      >
+        {/* BOOK SPINE */}
+        <div
+          className="absolute bottom-0 left-0 top-0 w-[9px] rounded-l-sm"
+          style={{
+            background:
+              "linear-gradient(90deg, #292929 0%, #565656 45%, #202020 100%)",
+            transform: "translateX(-5px) rotateY(-90deg)",
+            transformOrigin: "right center",
+          }}
         />
-      ) : (
-        <BookOpen
-          size={32}
-          className="text-[#292929]"
+
+        {/* PAGE BLOCK */}
+        <div
+          className="absolute inset-y-[3px] right-[-5px] w-[7px] rounded-r-sm"
+          style={{
+            background:
+              "repeating-linear-gradient(to bottom, #fffdf7 0px, #fffdf7 2px, #e0dcd2 3px)",
+            transform: "rotateY(45deg)",
+          }}
         />
-      )}
+
+        {/* FRONT COVER */}
+        <div
+          className="absolute inset-0 overflow-hidden rounded-r-[3px] rounded-l-[2px] bg-[#F7F5F0]"
+          style={{
+            transform: "translateZ(4px)",
+            boxShadow:
+              "inset 4px 0 5px rgba(0,0,0,0.2), 2px 2px 4px rgba(0,0,0,0.12)",
+          }}
+        >
+          {coverUrl && !imageFailed ? (
+            <img
+              src={coverUrl}
+              alt={`Cover of ${loan.title}`}
+              loading="lazy"
+              onError={() => setImageFailed(true)}
+              className="h-full w-full object-fill"
+            />
+          ) : (
+            <div className="flex h-full w-full flex-col items-center justify-center bg-[#F7F5F0] px-1 text-center">
+              <BookOpen size={20} className="mb-2 text-[#123D30]" />
+              <span className="text-[8px] font-extrabold leading-tight text-[#292929]">
+                {loan.title}
+              </span>
+            </div>
+          )}
+
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-[6px] bg-gradient-to-r from-black/25 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/15" />
+        </div>
+      </div>
+
+      <style>{`
+        .book-3d-scene:hover .book-3d {
+          transform: rotateY(-7deg) rotateX(2deg) translateY(-5px) !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .book-3d {
+            transition: none !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }
-
-// ----------------------------------
 // DATE HELPERS
 // ----------------------------------
 
@@ -215,6 +272,7 @@ function getLoanStatus(loan) {
 
 export default function MyLoans({
   loans = demoLoans,
+  books = [],
   onReturn,
 }) {
   const [filter, setFilter] = useState("All Loans");
@@ -423,6 +481,7 @@ return true;
                   <LoanBookCover
                     key={`${loan.id}-${loan.cover || loan.isbn || loan.bookId || loan.title}`}
                     loan={loan}
+                    books={books}
                   />
 
                   {/* BOOK INFORMATION */}

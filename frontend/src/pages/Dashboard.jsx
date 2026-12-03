@@ -47,32 +47,95 @@ function FeaturedBookCover({ book }) {
       : null);
 
   return (
-    <div className="relative z-10 flex h-full w-full items-center justify-center p-4">
-      {coverUrl && !imageFailed ? (
-        <img
-          src={coverUrl}
-          alt={`Cover of ${book.title}`}
-          loading="lazy"
-          onError={() => setImageFailed(true)}
-          className="max-h-40 max-w-[85%] rounded-sm object-contain shadow-xl transition-transform duration-300 group-hover:scale-105"
-        />
-      ) : (
-        <div className="flex h-36 w-28 flex-col items-center justify-center rounded-lg bg-white/80 p-3 text-center shadow-xl transition-transform duration-300 group-hover:scale-105">
-          <BookOpen
-            size={27}
-            className="mb-3 text-[#292929]"
-          />
+    <div
+      className="book-3d-scene relative z-[1] flex h-full w-full items-center justify-center"
+      style={{ perspective: "900px" }}
+    >
+      {/* GROUND SHADOW */}
+      <div
+        className="pointer-events-none absolute bottom-3 h-5 w-32 rounded-full bg-black/25 blur-xl"
+        aria-hidden="true"
+      />
 
-          <span className="text-[11px] font-extrabold leading-tight text-[#292929]">
-            {book.title}
-          </span>
+      {/* 3D BOOK */}
+      <div
+        className="book-3d relative h-[174px] w-[124px] transition-transform duration-500 ease-out"
+        style={{
+          transformStyle: "preserve-3d",
+          transform: "rotateY(-24deg) rotateX(5deg)",
+          filter: "drop-shadow(12px 12px 9px rgba(0,0,0,0.22))",
+        }}
+      >
+        {/* BOOK SPINE */}
+        <div
+          className="absolute bottom-0 left-0 top-0 w-[17px] rounded-l-sm"
+          style={{
+            background:
+              "linear-gradient(90deg, #292929 0%, #565656 45%, #202020 100%)",
+            transform: "translateX(-9px) rotateY(-90deg)",
+            transformOrigin: "right center",
+          }}
+        />
+
+        {/* PAGE BLOCK */}
+        <div
+          className="absolute inset-y-[5px] right-[-7px] w-[10px] rounded-r-sm"
+          style={{
+            background:
+              "repeating-linear-gradient(to bottom, #fffdf7 0px, #fffdf7 2px, #e0dcd2 3px)",
+            transform: "rotateY(45deg)",
+          }}
+        />
+
+        {/* FRONT COVER */}
+        <div
+          className="absolute inset-0 overflow-hidden rounded-r-[4px] rounded-l-[2px] bg-[#F7F5F0]"
+          style={{
+            transform: "translateZ(7px)",
+            boxShadow:
+              "inset 5px 0 7px rgba(0,0,0,0.2), 2px 2px 5px rgba(0,0,0,0.12)",
+          }}
+        >
+          {coverUrl && !imageFailed ? (
+            <img
+              src={coverUrl}
+              alt={`Cover of ${book.title}`}
+              loading="lazy"
+              onError={() => setImageFailed(true)}
+              className="h-full w-full object-fill"
+            />
+          ) : (
+            <div className="flex h-full w-full flex-col items-center justify-center bg-[#F7F5F0] px-3 text-center">
+              <BookOpen
+                size={28}
+                className="mb-4 text-[#123D30]"
+              />
+              <span className="text-xs font-extrabold leading-tight text-[#292929]">
+                {book.title}
+              </span>
+            </div>
+          )}
+
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-[8px] bg-gradient-to-r from-black/25 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/15" />
         </div>
-      )}
+      </div>
+
+      <style>{`
+        .book-3d-scene:hover .book-3d,
+        .group:hover .book-3d {
+          transform: rotateY(-7deg) rotateX(2deg) translateY(-7px) !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .book-3d {
+            transition: none !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }
-
-// ----------------------------------
 // STUDENT DASHBOARD
 // ----------------------------------
 

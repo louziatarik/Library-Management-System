@@ -8,6 +8,8 @@ export default function PublicLibrary({
   onLogin,
   onRegister,
   onViewDetails,
+  user,
+  onDashboard,
 }) {
   return (
     <div className="min-h-screen bg-[#F7F5F0]">
@@ -43,23 +45,36 @@ export default function PublicLibrary({
               Home
             </button>
 
-            <button
-              type="button"
-              onClick={onLogin}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#EEEAE4] text-sm font-semibold text-[#292929] hover:bg-[#F7F5F0]"
-            >
-              <LogIn size={17} />
-              Login
-            </button>
+            {user ? (
+              <button
+                type="button"
+                onClick={onDashboard}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#123D30] text-sm font-semibold text-white hover:bg-[#1B5946]"
+              >
+                <BookOpen size={17} />
+                {user.role === "admin" ? "Admin Dashboard" : "My Dashboard"}
+              </button>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={onLogin}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#EEEAE4] text-sm font-semibold text-[#292929] hover:bg-[#F7F5F0]"
+                >
+                  <LogIn size={17} />
+                  Login
+                </button>
 
-            <button
-              type="button"
-              onClick={onRegister}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F5C96A] text-sm font-semibold text-[#292929] hover:bg-[#E9B950]"
-            >
-              <UserPlus size={17} />
-              Register
-            </button>
+                <button
+                  type="button"
+                  onClick={onRegister}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F5C96A] text-sm font-semibold text-[#292929] hover:bg-[#E9B950]"
+                >
+                  <UserPlus size={17} />
+                  Register
+                </button>
+              </>
+            )}
           </nav>
         </div>
       </header>
@@ -80,10 +95,10 @@ export default function PublicLibrary({
 
           <button
             type="button"
-            onClick={onLogin}
+            onClick={user ? onDashboard : onLogin}
             className="shrink-0 bg-[#292929] text-white px-5 py-3 rounded-xl text-sm font-semibold hover:bg-[#444444] transition"
           >
-            Sign In to Borrow
+            {user ? (user.role === "admin" ? "Go to Admin Dashboard" : "Go to My Dashboard") : "Sign In to Borrow"}
           </button>
         </div>
       </div>
@@ -111,4 +126,5 @@ export default function PublicLibrary({
     </div>
   );
 }
+
 

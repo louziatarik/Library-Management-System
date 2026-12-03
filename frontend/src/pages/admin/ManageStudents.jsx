@@ -245,13 +245,13 @@ export default function ManageStudents() {
       title: "Total Students",
       value: students.length,
       icon: Users,
-      background: "#F5C96A"
+      background: "#2C9B91"
     },
     {
       title: "Active Students",
       value: activeCount,
       icon: UserCheck,
-      background: "#F9E8B5"
+      background: "#DDEBE8"
     },
     {
       title: "Inactive Students",
@@ -267,15 +267,15 @@ export default function ManageStudents() {
       {/* HEADER */}
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-[#A29A90]">
+          <p className="text-sm text-[#82919A]">
             Administration / Students
           </p>
 
-          <h1 className="text-3xl font-bold text-[#292929] mt-1">
+          <h1 className="text-3xl font-bold text-[#172B3A] mt-1">
             Manage Students
           </h1>
 
-          <p className="text-sm text-[#85817B] mt-2">
+          <p className="text-sm text-[#647780] mt-2">
             View and manage registered library members.
           </p>
         </div>
@@ -283,7 +283,7 @@ export default function ManageStudents() {
         <button
           type="button"
           onClick={openAddForm}
-          className="flex items-center gap-2 bg-[#F5C96A] px-5 py-3 rounded-2xl font-semibold text-[#292929] hover:bg-[#E9BA50] transition-colors"
+          className="flex items-center gap-2 bg-[#2C9B91] px-5 py-3 rounded-2xl font-semibold text-[#172B3A] hover:bg-[#23877F] transition-colors"
         >
           <UserRoundPlus size={19} />
           Add Student
@@ -302,17 +302,17 @@ export default function ManageStudents() {
               className="rounded-[24px] p-6 flex items-center justify-between"
             >
               <div>
-                <p className="text-sm text-[#625B55]">
+                <p className="text-sm text-[#526772]">
                   {card.title}
                 </p>
 
-                <h2 className="text-3xl font-extrabold text-[#292929] mt-2">
+                <h2 className="text-3xl font-extrabold text-[#172B3A] mt-2">
                   {card.value}
                 </h2>
               </div>
 
               <div className="bg-white/50 p-3 rounded-xl">
-                <Icon size={25} className="text-[#292929]" />
+                <Icon size={25} className="text-[#172B3A]" />
               </div>
             </div>
           );
@@ -320,12 +320,12 @@ export default function ManageStudents() {
       </section>
 
       {/* SEARCH AND FILTERS */}
-      <section className="bg-white border border-[#EEEAE4] rounded-[24px] p-5">
+      <section className="bg-white border border-[#DCE5E3] rounded-[24px] p-5">
         <div className="flex flex-col md:flex-row gap-4">
           <div className="relative flex-1">
             <Search
               size={19}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#85817B]"
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#647780]"
             />
 
             <input
@@ -334,7 +334,7 @@ export default function ManageStudents() {
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search name, student ID, email..."
               aria-label="Search students"
-              className="w-full pl-11 pr-4 py-3 bg-[#F7F5F0] rounded-xl outline-none focus:ring-2 focus:ring-[#F5C96A] text-sm"
+              className="w-full pl-11 pr-4 py-3 bg-[#F3F5F4] rounded-xl outline-none focus:ring-2 focus:ring-[#2C9B91] text-sm"
             />
           </div>
 
@@ -342,7 +342,7 @@ export default function ManageStudents() {
             value={statusFilter}
             onChange={(event) => setStatusFilter(event.target.value)}
             aria-label="Filter students by status"
-            className="px-4 py-3 bg-[#F7F5F0] rounded-xl outline-none focus:ring-2 focus:ring-[#F5C96A] text-sm"
+            className="px-4 py-3 bg-[#F3F5F4] rounded-xl outline-none focus:ring-2 focus:ring-[#2C9B91] text-sm"
           >
             <option value="All">All Students</option>
             <option value="Active">Active Students</option>
@@ -352,21 +352,21 @@ export default function ManageStudents() {
       </section>
 
       {/* STUDENT TABLE */}
-      <section className="bg-white border border-[#EEEAE4] rounded-[28px] overflow-hidden">
+      <section className="bg-white border border-[#DCE5E3] rounded-[28px] overflow-hidden">
         <div className="p-6 flex items-center justify-between gap-3">
-          <h2 className="text-lg font-bold text-[#292929]">
+          <h2 className="text-lg font-bold text-[#172B3A]">
             Registered Students
           </h2>
 
-          <span className="text-sm text-[#85817B]">
+          <span className="text-sm text-[#647780]">
             {filteredStudents.length} students
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left">
-            <thead className="bg-[#F7F5F0]">
-              <tr className="text-xs uppercase tracking-wide text-[#85817B]">
+            <thead className="bg-[#F3F5F4]">
+              <tr className="text-xs uppercase tracking-wide text-[#647780]">
                 <th className="px-5 py-4">Student</th>
                 <th className="px-5 py-4">Department</th>
                 <th className="px-5 py-4">Joined</th>
@@ -379,35 +379,35 @@ export default function ManageStudents() {
               {filteredStudents.map((student) => (
                 <tr
                   key={student.id}
-                  className="border-t border-[#EEEAE4] hover:bg-[#FCFBF8]"
+                  className="border-t border-[#DCE5E3] hover:bg-[#FCFBF8]"
                 >
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-3 min-w-56">
-                      <div className="w-11 h-11 rounded-full bg-[#F9E8B5] flex items-center justify-center shrink-0">
-                        <UserRound size={21} className="text-[#8A6421]" />
+                      <div className="w-11 h-11 rounded-full bg-[#DDEBE8] flex items-center justify-center shrink-0">
+                        <UserRound size={21} className="text-[#1F6E68]" />
                       </div>
 
                       <div>
-                        <p className="text-sm font-semibold text-[#292929]">
+                        <p className="text-sm font-semibold text-[#172B3A]">
                           {student.name}
                         </p>
 
-                        <p className="text-xs text-[#85817B] mt-1">
+                        <p className="text-xs text-[#647780] mt-1">
                           {student.id}
                         </p>
 
-                        <p className="text-xs text-[#85817B] mt-1">
+                        <p className="text-xs text-[#647780] mt-1">
                           {student.email}
                         </p>
                       </div>
                     </div>
                   </td>
 
-                  <td className="px-5 py-4 text-sm text-[#625B55]">
+                  <td className="px-5 py-4 text-sm text-[#526772]">
                     {student.department}
                   </td>
 
-                  <td className="px-5 py-4 text-sm text-[#625B55] whitespace-nowrap">
+                  <td className="px-5 py-4 text-sm text-[#526772] whitespace-nowrap">
                     {formatDate(student.joinedAt)}
                   </td>
 
@@ -415,7 +415,7 @@ export default function ManageStudents() {
                     <span
                       className={`inline-flex px-3 py-1.5 rounded-full text-xs font-semibold ${
                         student.active
-                          ? "bg-[#FFF4D6] text-[#946B17]"
+                          ? "bg-[#E5F0E9] text-[#1F6E68]"
                           : "bg-[#FFF0ED] text-[#B45C53]"
                       }`}
                     >
@@ -430,7 +430,7 @@ export default function ManageStudents() {
                         onClick={() => openEditForm(student)}
                         aria-label={`Edit ${student.name}`}
                         title="Edit student"
-                        className="p-2 bg-[#F7F5F0] rounded-lg hover:bg-[#F5C96A]"
+                        className="p-2 bg-[#F3F5F4] rounded-lg hover:bg-[#2C9B91]"
                       >
                         <Pencil size={17} />
                       </button>
@@ -443,7 +443,7 @@ export default function ManageStudents() {
                         className={`p-2 rounded-lg ${
                           student.active
                             ? "bg-[#FFF0ED] text-[#B45C53] hover:bg-[#F6D7D1]"
-                            : "bg-[#FFF4D6] text-[#946B17] hover:bg-[#F9E8B5]"
+                            : "bg-[#E5F0E9] text-[#1F6E68] hover:bg-[#DDEBE8]"
                         }`}
                       >
                         {student.active ? (
@@ -461,7 +461,7 @@ export default function ManageStudents() {
                 <tr>
                   <td
                     colSpan={5}
-                    className="text-center py-12 text-[#85817B]"
+                    className="text-center py-12 text-[#647780]"
                   >
                     No students found.
                   </td>
@@ -473,10 +473,10 @@ export default function ManageStudents() {
       </section>
 
       {/* INFORMATION */}
-      <div className="bg-[#FFF4D6] rounded-[20px] p-5 flex items-start gap-3">
-        <Info size={20} className="text-[#946B17] shrink-0 mt-0.5" />
+      <div className="bg-[#E5F0E9] rounded-[20px] p-5 flex items-start gap-3">
+        <Info size={20} className="text-[#1F6E68] shrink-0 mt-0.5" />
 
-        <p className="text-sm text-[#80652D] leading-relaxed">
+        <p className="text-sm text-[#526F70] leading-relaxed">
           Demo mode: these are fictional student records.
           Changes are temporary and reset when the page reloads.
           Real student account management will require backend
@@ -497,7 +497,7 @@ export default function ManageStudents() {
             <div className="flex justify-between items-center mb-6">
               <h2
                 id="student-form-title"
-                className="text-2xl font-bold text-[#292929]"
+                className="text-2xl font-bold text-[#172B3A]"
               >
                 {editingId !== null ? "Edit Student" : "Add Student"}
               </h2>
@@ -506,7 +506,7 @@ export default function ManageStudents() {
                 type="button"
                 onClick={closeForm}
                 aria-label="Close form"
-                className="p-2 rounded-lg hover:bg-[#F7F5F0]"
+                className="p-2 rounded-lg hover:bg-[#F3F5F4]"
               >
                 <X size={21} />
               </button>
@@ -521,7 +521,7 @@ export default function ManageStudents() {
               ].map((field) => (
                 <label
                   key={field.name}
-                  className="block text-sm font-semibold text-[#292929]"
+                  className="block text-sm font-semibold text-[#172B3A]"
                 >
                   {field.label}
 
@@ -538,12 +538,12 @@ export default function ManageStudents() {
                         [field.name]: event.target.value
                       }));
                     }}
-                    className="mt-2 w-full px-4 py-3 bg-[#F7F5F0] rounded-xl outline-none focus:ring-2 focus:ring-[#F5C96A] font-normal disabled:opacity-60"
+                    className="mt-2 w-full px-4 py-3 bg-[#F3F5F4] rounded-xl outline-none focus:ring-2 focus:ring-[#2C9B91] font-normal disabled:opacity-60"
                   />
                 </label>
               ))}
 
-              <label className="flex items-center gap-3 text-sm font-semibold text-[#292929]">
+              <label className="flex items-center gap-3 text-sm font-semibold text-[#172B3A]">
                 <input
                   type="checkbox"
                   checked={form.active}
@@ -553,7 +553,7 @@ export default function ManageStudents() {
                       active: event.target.checked
                     }))
                   }
-                  className="w-4 h-4 accent-[#D8A53B]"
+                  className="w-4 h-4 accent-[#23877F]"
                 />
 
                 Active membership
@@ -572,14 +572,14 @@ export default function ManageStudents() {
                 <button
                   type="button"
                   onClick={closeForm}
-                  className="px-5 py-3 bg-[#F7F5F0] rounded-xl text-sm font-semibold"
+                  className="px-5 py-3 bg-[#F3F5F4] rounded-xl text-sm font-semibold"
                 >
                   Cancel
                 </button>
 
                 <button
                   type="submit"
-                  className="flex items-center gap-2 px-5 py-3 bg-[#F5C96A] rounded-xl text-sm font-semibold hover:bg-[#E9BA50]"
+                  className="flex items-center gap-2 px-5 py-3 bg-[#2C9B91] rounded-xl text-sm font-semibold hover:bg-[#23877F]"
                 >
                   <Check size={18} />
                   {editingId !== null ? "Save Changes" : "Add Student"}

@@ -9,7 +9,6 @@ import {
   Mail,
   UserRound,
   ShieldCheck,
-  Clock3,
 } from "lucide-react";
 
 export default function Register({
@@ -25,13 +24,13 @@ export default function Register({
     email: "",
     password: "",
     confirmPassword: "",
+    adminCode: ""
   });
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
 
   const accent = isAdmin ? "#B7791F" : "#123D30";
   const accentHover = isAdmin ? "#925F18" : "#1C5846";
@@ -58,6 +57,15 @@ export default function Register({
       return;
     }
 
+    if (isAdmin && !form.adminCode.trim()) {
+
+      setError("Please enter your administrator invitation code.");
+
+      return;
+
+    }
+
+
     if (form.password.length < 8) {
       setError("Password must contain at least 8 characters.");
       return;
@@ -81,14 +89,11 @@ export default function Register({
         email: form.email.trim().toLowerCase(),
         password: form.password,
         role: isAdmin ? "admin" : "student",
+        adminCode: isAdmin ? form.adminCode.trim() : undefined,
       });
 
       if (result?.error) {
         setError(result.error);
-      } else if (isAdmin) {
-        // The backend must save this as PENDING,
-        // not as an active administrator account.
-        setSubmitted(true);
       }
     } catch {
       setError("Registration failed. Please try again.");
@@ -99,36 +104,6 @@ export default function Register({
 
   const inputClass =
     "w-full rounded-xl border border-[#E7E5DF] bg-[#FAF9F6] py-3.5 pl-12 pr-4 text-sm text-[#292929] outline-none transition-all focus:border-[#B7791F] focus:ring-2 focus:ring-[#F5C96A]/30";
-
-  if (submitted && isAdmin) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F7F5F0] px-5">
-        <div className="w-full max-w-md rounded-[28px] border border-[#EEEAE4] bg-white p-10 text-center shadow-xl">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF3D6]">
-            <Clock3 size={30} className="text-[#B7791F]" />
-          </div>
-
-          <h1 className="text-2xl font-bold text-[#292929]">
-            Registration Submitted
-          </h1>
-
-          <p className="mt-4 text-sm leading-6 text-[#777777]">
-            Your administrator registration request has been submitted.
-            Your account will require approval from an authorized
-            administrator before you can access the admin dashboard.
-          </p>
-
-          <button
-            type="button"
-            onClick={onBack}
-            className="mt-8 w-full rounded-xl bg-[#B7791F] py-3.5 font-semibold text-white hover:bg-[#925F18]"
-          >
-            Back to Home
-          </button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#F7F5F0] px-5 py-12">
@@ -183,29 +158,10 @@ export default function Register({
 
           <p className="mb-8 mt-2 text-sm text-[#777777]">
             {isAdmin
-              ? "Request an administrator account for BookNest."
+              ? "Create an administrator account using your invitation code."
               : "Join BookNest and start exploring your library."}
           </p>
-
-          {isAdmin && (
-            <div className="mb-7 flex gap-3 rounded-xl border border-[#F5DFA8] bg-[#FFF9E9] p-4">
-              <Clock3
-                size={19}
-                className="mt-0.5 shrink-0 text-[#B7791F]"
-              />
-              <div>
-                <p className="text-sm font-semibold text-[#925F18]">
-                  Approval Required
-                </p>
-                <p className="mt-1 text-xs leading-5 text-[#866B3D]">
-                  Administrator registration requests must be
-                  approved before admin access is granted.
-                </p>
-              </div>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-5">
+<form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label
                 htmlFor="register-name"
@@ -261,6 +217,37 @@ export default function Register({
                 />
               </div>
             </div>
+            {isAdmin && (
+              <div>
+                <label
+                  htmlFor="register-admin-code"
+                  className="mb-2 block text-sm font-semibold text-[#292929]"
+                >
+                  Administrator invitation code
+                </label>
+                <div className="relative">
+                  <ShieldCheck
+                    size={18}
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[#929292]"
+                  />
+                  <input
+                    id="register-admin-code"
+                    type="password"
+                    required
+                    autoComplete="off"
+                    placeholder="Enter your invitation code"
+                    value={form.adminCode}
+                    onChange={(event) =>
+                      updateField("adminCode", event.target.value)
+                    }
+                    className={inputClass}
+                  />
+                </div>
+                <p className="mt-2 text-xs text-[#777777]">
+                  Contact the system administrator to receive your code.
+                </p>
+              </div>
+            )}
 
             <div>
               <label
@@ -375,7 +362,7 @@ export default function Register({
               {submitting
                 ? "Submitting..."
                 : isAdmin
-                ? "Request Administrator Account"
+                ? "Create Administrator Account"
                 : "Create Account"}
             </button>
           </form>
