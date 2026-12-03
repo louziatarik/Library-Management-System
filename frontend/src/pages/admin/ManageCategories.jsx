@@ -19,35 +19,35 @@ const initialCategories = [
     id: 1,
     name: "Software Engineering",
     description: "Software design, development, and best practices.",
-    color: "#F5D77A"
+    color: "#DCEBE7"
   },
   {
     id: 2,
     name: "Programming",
     description: "Programming languages and practical coding.",
-    color: "#F5C96A"
+    color: "#2C9B91"
   },
   {
     id: 3,
     name: "Computer Science",
     description: "Algorithms, data structures, and computing.",
-    color: "#E8B44D"
+    color: "#2C9B91"
   },
   {
     id: 4,
     name: "UI/UX Design",
     description: "User experience and interface design.",
-    color: "#FFE5A3"
+    color: "#DCEBE7"
   }
 ];
 
 const categoryColors = [
-  "#F5D77A",
-  "#F5C96A",
-  "#E8B44D",
-  "#FFE5A3",
-  "#FCECC0",
-  "#F2D5B5"
+  "#DCEBE7",
+  "#2C9B91",
+  "#2C9B91",
+  "#DCEBE7",
+  "#DCEBE7",
+  "#DCEBE7"
 ];
 
 export default function ManageCategories() {
@@ -200,15 +200,15 @@ export default function ManageCategories() {
       {/* HEADER */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-[#A29A90]">
+          <p className="text-sm text-[#82919A]">
             Administration / Categories
           </p>
 
-          <h1 className="text-3xl font-bold text-[#292929] mt-1">
+          <h1 className="text-3xl font-bold text-[#172B3A] mt-1">
             Manage Categories
           </h1>
 
-          <p className="text-sm text-[#85817B] mt-2">
+          <p className="text-sm text-[#647780] mt-2">
             Organize your library collection by subject.
           </p>
         </div>
@@ -216,7 +216,7 @@ export default function ManageCategories() {
         <button
           type="button"
           onClick={openAddForm}
-          className="flex items-center gap-2 bg-[#F5C96A] text-[#292929] px-5 py-3 rounded-2xl font-semibold hover:bg-[#E9BA50] transition-colors shadow-sm"
+          className="flex items-center gap-2 bg-[#2C9B91] text-[#172B3A] px-5 py-3 rounded-2xl font-semibold hover:bg-[#23877F] transition-colors shadow-sm"
         >
           <Plus size={19} />
           Add Category
@@ -225,37 +225,37 @@ export default function ManageCategories() {
 
       {/* STATISTICS */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div className="bg-[#FFF1C2] rounded-[24px] p-6 flex justify-between items-center">
+        <div className="bg-[#E5F0E9] rounded-[24px] p-6 flex justify-between items-center">
           <div>
-            <p className="text-sm text-[#805500]">
+            <p className="text-sm text-[#1F6E68]">
               Total Categories
             </p>
-            <h2 className="text-3xl font-extrabold text-[#292929] mt-2">
+            <h2 className="text-3xl font-extrabold text-[#172B3A] mt-2">
               {categories.length}
             </h2>
           </div>
-          <Tags size={30} className="text-[#A66B00]" />
+          <Tags size={30} className="text-[#1F6E68]" />
         </div>
 
-        <div className="bg-[#FCE7A6] rounded-[24px] p-6 flex justify-between items-center">
+        <div className="bg-[#DCEBE7] rounded-[24px] p-6 flex justify-between items-center">
           <div>
-            <p className="text-sm text-[#805500]">
+            <p className="text-sm text-[#1F6E68]">
               Books Classified
             </p>
-            <h2 className="text-3xl font-extrabold text-[#292929] mt-2">
+            <h2 className="text-3xl font-extrabold text-[#172B3A] mt-2">
               {totalClassifiedBooks}
             </h2>
           </div>
-          <BookOpen size={30} className="text-[#A66B00]" />
+          <BookOpen size={30} className="text-[#1F6E68]" />
         </div>
       </div>
 
       {/* SEARCH */}
-      <div className="bg-white border border-[#EEEAE4] rounded-[24px] p-5">
+      <div className="bg-white border border-[#DCE5E3] rounded-[24px] p-5">
         <div className="relative">
           <Search
             size={19}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-[#85817B]"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-[#647780]"
           />
 
           <input
@@ -264,7 +264,7 @@ export default function ManageCategories() {
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search categories..."
             aria-label="Search categories"
-            className="w-full pl-11 pr-4 py-3 bg-[#F7F5F0] rounded-xl outline-none focus:ring-2 focus:ring-[#F5C96A] text-sm"
+            className="w-full pl-11 pr-4 py-3 bg-[#F3F5F4] rounded-xl outline-none focus:ring-2 focus:ring-[#2C9B91] text-sm"
           />
         </div>
       </div>
@@ -274,14 +274,14 @@ export default function ManageCategories() {
         {filteredCategories.map((category) => (
           <div
             key={category.id}
-            className="bg-white border border-[#EEEAE4] rounded-[24px] p-6 hover:shadow-md transition-shadow"
+            className="bg-white border border-[#DCE5E3] rounded-[24px] p-6 hover:shadow-md transition-shadow"
           >
             <div className="flex justify-between items-start gap-3">
               <div
                 style={{ backgroundColor: category.color }}
                 className="w-13 h-13 rounded-2xl flex items-center justify-center p-3"
               >
-                <Tags size={24} className="text-[#805500]" />
+                <Tags size={24} className="text-[#1F6E68]" />
               </div>
 
               <div className="flex gap-2">
@@ -289,7 +289,7 @@ export default function ManageCategories() {
                   type="button"
                   onClick={() => openEditForm(category)}
                   aria-label={`Edit ${category.name}`}
-                  className="p-2 bg-[#F7F5F0] rounded-lg hover:bg-[#F5C96A] transition-colors"
+                  className="p-2 bg-[#F3F5F4] rounded-lg hover:bg-[#2C9B91] transition-colors"
                 >
                   <Pencil size={17} />
                 </button>
@@ -305,15 +305,15 @@ export default function ManageCategories() {
               </div>
             </div>
 
-            <h3 className="text-lg font-bold text-[#292929] mt-5">
+            <h3 className="text-lg font-bold text-[#172B3A] mt-5">
               {category.name}
             </h3>
 
-            <p className="text-sm text-[#85817B] mt-2 min-h-10">
+            <p className="text-sm text-[#647780] mt-2 min-h-10">
               {category.description || "No description provided."}
             </p>
 
-            <div className="border-t border-[#EEEAE4] mt-5 pt-4 flex items-center gap-2 text-sm text-[#805500]">
+            <div className="border-t border-[#DCE5E3] mt-5 pt-4 flex items-center gap-2 text-sm text-[#1F6E68]">
               <BookOpen size={17} />
               <span>
                 {category.bookCount}{" "}
@@ -325,7 +325,7 @@ export default function ManageCategories() {
       </div>
 
       {filteredCategories.length === 0 && (
-        <div className="bg-white rounded-2xl p-10 text-center text-[#85817B]">
+        <div className="bg-white rounded-2xl p-10 text-center text-[#647780]">
           No categories found.
         </div>
       )}
@@ -342,7 +342,7 @@ export default function ManageCategories() {
             <div className="flex justify-between items-center mb-6">
               <h2
                 id="category-form-title"
-                className="text-2xl font-bold text-[#292929]"
+                className="text-2xl font-bold text-[#172B3A]"
               >
                 {editingId !== null
                   ? "Edit Category"
@@ -353,14 +353,14 @@ export default function ManageCategories() {
                 type="button"
                 onClick={closeForm}
                 aria-label="Close form"
-                className="p-2 hover:bg-[#FFF5D9] rounded-lg"
+                className="p-2 hover:bg-[#E5F0E9] rounded-lg"
               >
                 <X size={21} />
               </button>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
-              <label className="block text-sm font-semibold text-[#292929]">
+              <label className="block text-sm font-semibold text-[#172B3A]">
                 Category Name
                 <input
                   type="text"
@@ -373,11 +373,11 @@ export default function ManageCategories() {
                       name: event.target.value
                     }));
                   }}
-                  className="mt-2 w-full px-4 py-3 bg-[#F7F5F0] rounded-xl outline-none focus:ring-2 focus:ring-[#F5C96A] font-normal"
+                  className="mt-2 w-full px-4 py-3 bg-[#F3F5F4] rounded-xl outline-none focus:ring-2 focus:ring-[#2C9B91] font-normal"
                 />
               </label>
 
-              <label className="block text-sm font-semibold text-[#292929]">
+              <label className="block text-sm font-semibold text-[#172B3A]">
                 Description
                 <textarea
                   rows={3}
@@ -388,12 +388,12 @@ export default function ManageCategories() {
                       description: event.target.value
                     }))
                   }
-                  className="mt-2 w-full px-4 py-3 bg-[#F7F5F0] rounded-xl outline-none focus:ring-2 focus:ring-[#F5C96A] font-normal"
+                  className="mt-2 w-full px-4 py-3 bg-[#F3F5F4] rounded-xl outline-none focus:ring-2 focus:ring-[#2C9B91] font-normal"
                 />
               </label>
 
               <div>
-                <p className="text-sm font-semibold text-[#292929] mb-3">
+                <p className="text-sm font-semibold text-[#172B3A] mb-3">
                   Category Color
                 </p>
 
@@ -413,12 +413,12 @@ export default function ManageCategories() {
                       aria-pressed={form.color === color}
                       className={`w-10 h-10 rounded-xl flex items-center justify-center ${
                         form.color === color
-                          ? "ring-2 ring-offset-2 ring-[#A66B00]"
+                          ? "ring-2 ring-offset-2 ring-[#1F6E68]"
                           : ""
                       }`}
                     >
                       {form.color === color && (
-                        <Check size={18} className="text-[#805500]" />
+                        <Check size={18} className="text-[#1F6E68]" />
                       )}
                     </button>
                   ))}
@@ -439,14 +439,14 @@ export default function ManageCategories() {
                 <button
                   type="button"
                   onClick={closeForm}
-                  className="px-5 py-3 bg-[#F7F5F0] rounded-xl text-sm font-semibold"
+                  className="px-5 py-3 bg-[#F3F5F4] rounded-xl text-sm font-semibold"
                 >
                   Cancel
                 </button>
 
                 <button
                   type="submit"
-                  className="px-5 py-3 bg-[#F5C96A] rounded-xl text-sm font-semibold hover:bg-[#E9BA50] flex items-center gap-2"
+                  className="px-5 py-3 bg-[#2C9B91] rounded-xl text-sm font-semibold hover:bg-[#23877F] flex items-center gap-2"
                 >
                   <Check size={18} />
                   {editingId !== null
@@ -459,7 +459,7 @@ export default function ManageCategories() {
         </div>
       )}
 
-      <p className="text-xs text-[#85817B]">
+      <p className="text-xs text-[#647780]">
         Demo mode: categories and book counts use local demonstration
         data. Changes reset when the page is reloaded.
       </p>

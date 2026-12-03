@@ -55,7 +55,7 @@ function BookCover({ book, large = false }) {
 
   return (
     <div
-      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#FFF1C2] ${
+      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#E5F0E9] ${
         large ? "h-40 w-28 p-3" : "h-16 w-12 p-1"
       }`}
     >
@@ -70,7 +70,7 @@ function BookCover({ book, large = false }) {
       ) : (
         <BookOpen
           size={large ? 35 : 22}
-          className="text-[#805500]"
+          className="text-[#1F6E68]"
         />
       )}
     </div>
@@ -276,15 +276,15 @@ export default function ManageBooks() {
       {/* HEADER */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-[#A29A90]">
+          <p className="text-sm text-[#82919A]">
             Administration / Books
           </p>
 
-          <h1 className="mt-1 text-3xl font-bold text-[#292929]">
+          <h1 className="mt-1 text-3xl font-bold text-[#172B3A]">
             Manage Books
           </h1>
 
-          <p className="mt-2 text-sm text-[#85817B]">
+          <p className="mt-2 text-sm text-[#647780]">
             Add, edit, and organize your library
             collection.
           </p>
@@ -293,7 +293,7 @@ export default function ManageBooks() {
         <button
           type="button"
           onClick={openAddForm}
-          className="flex items-center gap-2 rounded-2xl bg-[#F5C96A] px-5 py-3 font-semibold text-[#292929] shadow-sm transition-colors hover:bg-[#E9BA50]"
+          className="flex items-center gap-2 rounded-2xl bg-[#2C9B91] px-5 py-3 font-semibold text-[#172B3A] shadow-sm transition-colors hover:bg-[#23877F]"
         >
           <Plus size={19} />
           Add New Book
@@ -307,13 +307,13 @@ export default function ManageBooks() {
             label: "Total Books",
             value: books.length,
             icon: Library,
-            color: "#FFF1C2",
+            color: "#E5F0E9",
           },
           {
             label: "Available",
             value: availableCount,
             icon: BookCheck,
-            color: "#FCE7A6",
+            color: "#DCEBE7",
           },
           {
             label: "Unavailable",
@@ -334,11 +334,11 @@ export default function ManageBooks() {
               className="flex items-center justify-between rounded-[24px] p-6"
             >
               <div>
-                <p className="text-sm text-[#625B55]">
+                <p className="text-sm text-[#526772]">
                   {stat.label}
                 </p>
 
-                <h2 className="mt-2 text-3xl font-extrabold text-[#292929]">
+                <h2 className="mt-2 text-3xl font-extrabold text-[#172B3A]">
                   {stat.value}
                 </h2>
               </div>
@@ -346,7 +346,7 @@ export default function ManageBooks() {
               <div className="rounded-xl bg-white/60 p-3">
                 <Icon
                   size={25}
-                  className="text-[#805500]"
+                  className="text-[#1F6E68]"
                 />
               </div>
             </div>
@@ -355,12 +355,12 @@ export default function ManageBooks() {
       </div>
 
       {/* FILTERS */}
-      <div className="rounded-[24px] border border-[#EEEAE4] bg-white p-5">
+      <div className="rounded-[24px] border border-[#DCE5E3] bg-white p-5">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div className="relative">
             <Search
               size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#85817B]"
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#647780]"
             />
 
             <input
@@ -371,7 +371,7 @@ export default function ManageBooks() {
               }
               placeholder="Search title, author, ISBN..."
               aria-label="Search books"
-              className="w-full rounded-xl bg-[#F7F5F0] py-3 pl-11 pr-4 text-sm outline-none focus:ring-2 focus:ring-[#F5C96A]"
+              className="w-full rounded-xl bg-[#F3F5F4] py-3 pl-11 pr-4 text-sm outline-none focus:ring-2 focus:ring-[#2C9B91]"
             />
           </div>
 
@@ -381,7 +381,7 @@ export default function ManageBooks() {
               setCategoryFilter(event.target.value)
             }
             aria-label="Filter by category"
-            className="w-full rounded-xl bg-[#F7F5F0] px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#F5C96A]"
+            className="w-full rounded-xl bg-[#F3F5F4] px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#2C9B91]"
           >
             <option value="All">
               All Categories
@@ -405,7 +405,7 @@ export default function ManageBooks() {
               )
             }
             aria-label="Filter by availability"
-            className="w-full rounded-xl bg-[#F7F5F0] px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#F5C96A]"
+            className="w-full rounded-xl bg-[#F3F5F4] px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#2C9B91]"
           >
             <option value="All">
               All Availability
@@ -423,21 +423,21 @@ export default function ManageBooks() {
       </div>
 
       {/* BOOK INVENTORY */}
-      <div className="overflow-hidden rounded-[28px] border border-[#EEEAE4] bg-white">
+      <div className="overflow-hidden rounded-[28px] border border-[#DCE5E3] bg-white">
         <div className="flex items-center justify-between p-6">
-          <h2 className="text-lg font-bold text-[#292929]">
+          <h2 className="text-lg font-bold text-[#172B3A]">
             Book Inventory
           </h2>
 
-          <span className="text-sm text-[#85817B]">
+          <span className="text-sm text-[#647780]">
             {filteredBooks.length} results
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left">
-            <thead className="bg-[#FFF8E6]">
-              <tr className="text-xs uppercase tracking-wide text-[#805500]">
+            <thead className="bg-[#EAF3F1]">
+              <tr className="text-xs uppercase tracking-wide text-[#1F6E68]">
                 <th className="px-6 py-4">
                   Book
                 </th>
@@ -464,7 +464,7 @@ export default function ManageBooks() {
               {filteredBooks.map((book) => (
                 <tr
                   key={book.id}
-                  className="border-t border-[#EEEAE4] hover:bg-[#FFFCF3]"
+                  className="border-t border-[#DCE5E3] hover:bg-[#F7FAF9]"
                 >
                   {/* BOOK COVER + INFORMATION */}
                   <td className="px-6 py-4">
@@ -475,22 +475,22 @@ export default function ManageBooks() {
                       />
 
                       <div>
-                        <p className="text-sm font-semibold text-[#292929]">
+                        <p className="text-sm font-semibold text-[#172B3A]">
                           {book.title}
                         </p>
 
-                        <p className="mt-1 text-xs text-[#85817B]">
+                        <p className="mt-1 text-xs text-[#647780]">
                           {book.author}
                         </p>
                       </div>
                     </div>
                   </td>
 
-                  <td className="px-6 py-4 text-sm text-[#625B55]">
+                  <td className="px-6 py-4 text-sm text-[#526772]">
                     {book.category}
                   </td>
 
-                  <td className="px-6 py-4 text-sm text-[#85817B]">
+                  <td className="px-6 py-4 text-sm text-[#647780]">
                     {book.isbn}
                   </td>
 
@@ -498,7 +498,7 @@ export default function ManageBooks() {
                     <span
                       className={`inline-flex rounded-full px-3 py-1.5 text-xs font-semibold ${
                         book.available
-                          ? "bg-[#FFF5D9] text-[#A66B00]"
+                          ? "bg-[#E5F0E9] text-[#1F6E68]"
                           : "bg-[#FFF0ED] text-[#B45C53]"
                       }`}
                     >
@@ -516,7 +516,7 @@ export default function ManageBooks() {
                           openEditForm(book)
                         }
                         aria-label={`Edit ${book.title}`}
-                        className="rounded-lg bg-[#F7F5F0] p-2 hover:bg-[#F5C96A]"
+                        className="rounded-lg bg-[#F3F5F4] p-2 hover:bg-[#2C9B91]"
                       >
                         <Pencil size={17} />
                       </button>
@@ -540,7 +540,7 @@ export default function ManageBooks() {
                 <tr>
                   <td
                     colSpan={5}
-                    className="py-12 text-center text-[#85817B]"
+                    className="py-12 text-center text-[#647780]"
                   >
                     No books found.
                   </td>
@@ -563,7 +563,7 @@ export default function ManageBooks() {
             <div className="mb-6 flex items-center justify-between">
               <h2
                 id="book-form-title"
-                className="text-2xl font-bold text-[#292929]"
+                className="text-2xl font-bold text-[#172B3A]"
               >
                 {editingId !== null
                   ? "Edit Book"
@@ -574,7 +574,7 @@ export default function ManageBooks() {
                 type="button"
                 onClick={closeForm}
                 aria-label="Close form"
-                className="rounded-lg p-2 hover:bg-[#FFF5D9]"
+                className="rounded-lg p-2 hover:bg-[#E5F0E9]"
               >
                 <X size={21} />
               </button>
@@ -605,7 +605,7 @@ export default function ManageBooks() {
               ].map((field) => (
                 <label
                   key={field.name}
-                  className="block text-sm font-semibold text-[#292929]"
+                  className="block text-sm font-semibold text-[#172B3A]"
                 >
                   {field.label}
 
@@ -620,14 +620,14 @@ export default function ManageBooks() {
                           event.target.value,
                       }))
                     }
-                    className="mt-2 w-full rounded-xl bg-[#F7F5F0] px-4 py-3 font-normal outline-none focus:ring-2 focus:ring-[#F5C96A]"
+                    className="mt-2 w-full rounded-xl bg-[#F3F5F4] px-4 py-3 font-normal outline-none focus:ring-2 focus:ring-[#2C9B91]"
                   />
                 </label>
               ))}
 
               {/* LIVE COVER PREVIEW */}
-              <div className="rounded-2xl border border-[#EEEAE4] bg-[#FFFCF3] p-4">
-                <p className="mb-3 text-sm font-semibold text-[#292929]">
+              <div className="rounded-2xl border border-[#DCE5E3] bg-[#F7FAF9] p-4">
+                <p className="mb-3 text-sm font-semibold text-[#172B3A]">
                   Book Cover Preview
                 </p>
 
@@ -642,17 +642,17 @@ export default function ManageBooks() {
                   />
 
                   <div>
-                    <p className="text-sm font-medium text-[#292929]">
+                    <p className="text-sm font-medium text-[#172B3A]">
                       Automatic ISBN Cover
                     </p>
 
-                    <p className="mt-1 text-xs leading-relaxed text-[#85817B]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#647780]">
                       Enter a valid ISBN to look
                       up the book cover from
                       Open Library.
                     </p>
 
-                    <p className="mt-2 text-xs text-[#A67C28]">
+                    <p className="mt-2 text-xs text-[#52716D]">
                       If no cover is available,
                       a book icon will appear.
                     </p>
@@ -661,7 +661,7 @@ export default function ManageBooks() {
               </div>
 
               {/* DESCRIPTION */}
-              <label className="block text-sm font-semibold text-[#292929]">
+              <label className="block text-sm font-semibold text-[#172B3A]">
                 Description
 
                 <textarea
@@ -674,12 +674,12 @@ export default function ManageBooks() {
                         event.target.value,
                     }))
                   }
-                  className="mt-2 w-full rounded-xl bg-[#F7F5F0] px-4 py-3 font-normal outline-none focus:ring-2 focus:ring-[#F5C96A]"
+                  className="mt-2 w-full rounded-xl bg-[#F3F5F4] px-4 py-3 font-normal outline-none focus:ring-2 focus:ring-[#2C9B91]"
                 />
               </label>
 
               {/* AVAILABILITY */}
-              <label className="flex items-center gap-3 text-sm font-semibold text-[#292929]">
+              <label className="flex items-center gap-3 text-sm font-semibold text-[#172B3A]">
                 <input
                   type="checkbox"
                   checked={form.available}
@@ -690,7 +690,7 @@ export default function ManageBooks() {
                         event.target.checked,
                     }))
                   }
-                  className="h-4 w-4 accent-[#D8A53B]"
+                  className="h-4 w-4 accent-[#23877F]"
                 />
 
                 Book is available
@@ -701,14 +701,14 @@ export default function ManageBooks() {
                 <button
                   type="button"
                   onClick={closeForm}
-                  className="rounded-xl bg-[#F7F5F0] px-5 py-3 text-sm font-semibold"
+                  className="rounded-xl bg-[#F3F5F4] px-5 py-3 text-sm font-semibold"
                 >
                   Cancel
                 </button>
 
                 <button
                   type="submit"
-                  className="flex items-center gap-2 rounded-xl bg-[#F5C96A] px-5 py-3 text-sm font-semibold hover:bg-[#E9BA50]"
+                  className="flex items-center gap-2 rounded-xl bg-[#2C9B91] px-5 py-3 text-sm font-semibold hover:bg-[#23877F]"
                 >
                   <Check size={18} />
 
@@ -723,7 +723,7 @@ export default function ManageBooks() {
       )}
 
       {/* FOOTER */}
-      <p className="text-xs text-[#85817B]">
+      <p className="text-xs text-[#647780]">
         Demo mode: changes are temporary and are
         not saved to the database.
       </p>

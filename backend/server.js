@@ -75,41 +75,74 @@ app.get('/', (req, res) => {
     res.send('Library Management System API is running!');
 });
 
-// Student registration only. Public registration cannot create administrators.
+// Public registration: students can register normally; administrators need an invitation code.
 app.post('/api/auth/register', async (req, res) => {
     try {
-        const { fullName, name, email, password } = req.body;
+        const { fullName, name, email, password, role, adminCode } = req.body;
         const userName = (fullName || name || '').trim();
         const normalizedEmail = (email || '').trim().toLowerCase();
+        const accountRole = role || 'student';
+
+
 
         if (!userName || !normalizedEmail || !password) {
             return res.status(400).json({ error: 'All fields are required.' });
         }
 
-        if (password.length < 8) {
-            return res.status(400).json({ error: 'Password must contain at least 8 characters.' });
+        if (accountRole !== 'student' && accountRole !== 'admin') {
+            return res.status(400).json({ error: 'Invalid account type.' });
+        }
+
+        if (accountRole === 'admin') {
+            const expectedBuffer = Buffer.from(process.env.ADMIN_INVITE_CODE || '', 'utf8');
+            const providedBuffer = Buffer.from(
+                typeof adminCode === 'string' ? adminCode : '',
+                'utf8'
+            );
+
+            const codeMatches =
+                expectedBuffer.length > 0 &&
+                expectedBuffer.length === providedBuffer.length &&
+                crypto.timingSafeEqual(expectedBuffer, providedBuffer);
+
+            if (!codeMatches) {
+                return res.status(403).json({
+                    error: 'Invalid administrator invitation code.'
+                });
+            }
+        }
+
+        if (typeof password !== 'string' || password.length < 8) {
+            return res.status(400).json({
+                error: 'Password must contain at least 8 characters.'
+            });
         }
 
         const passwordHash = await bcrypt.hash(password, 12);
 
         db.run(
             `INSERT INTO users (name, email, password_hash, role)
-             VALUES (?, ?, ?, 'student')`,
-            [userName, normalizedEmail, passwordHash],
+             VALUES (?, ?, ?, ?)`,
+            [userName, normalizedEmail, passwordHash, accountRole],
             function (err) {
                 if (err) {
                     if (err.message.includes('UNIQUE')) {
-                        return res.status(409).json({ error: 'An account with this email already exists.' });
+                        return res.status(409).json({
+                            error: 'An account with this email already exists.'
+                        });
                     }
+
                     console.error('Registration error:', err.message);
-                    return res.status(500).json({ error: 'Could not create account.' });
+                    return res.status(500).json({
+                        error: 'Could not create account.'
+                    });
                 }
 
                 const user = {
                     id: this.lastID,
                     name: userName,
                     email: normalizedEmail,
-                    role: 'student'
+                    role: accountRole
                 };
 
                 const token = createAccessToken({
@@ -118,7 +151,11 @@ app.post('/api/auth/register', async (req, res) => {
                     role: user.role
                 });
 
-                res.status(201).json({ message: 'Account created successfully.', token, user });
+                res.status(201).json({
+                    message: 'Account created successfully.',
+                    token,
+                    user
+                });
             }
         );
     } catch (err) {
@@ -126,7 +163,6 @@ app.post('/api/auth/register', async (req, res) => {
         res.status(500).json({ error: 'Could not create account.' });
     }
 });
-
 // Login
 app.post('/api/auth/login', (req, res) => {
     const { email, password, role } = req.body;

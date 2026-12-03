@@ -1,4 +1,4 @@
-﻿
+
 import { BookOpen, ArrowLeft, LogIn, UserPlus } from "lucide-react";
 import BookCatalogue from "./BookCatalogue";
 
@@ -45,14 +45,14 @@ export default function PublicLibrary({
               Home
             </button>
 
-            {user?.role === "student" ? (
+            {user ? (
               <button
                 type="button"
                 onClick={onDashboard}
                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#123D30] text-sm font-semibold text-white hover:bg-[#1B5946]"
               >
                 <BookOpen size={17} />
-                My Dashboard
+                {user.role === "admin" ? "Admin Dashboard" : "My Dashboard"}
               </button>
             ) : (
               <>
@@ -95,10 +95,10 @@ export default function PublicLibrary({
 
           <button
             type="button"
-            onClick={user?.role === "student" ? onDashboard : onLogin}
+            onClick={user ? onDashboard : onLogin}
             className="shrink-0 bg-[#292929] text-white px-5 py-3 rounded-xl text-sm font-semibold hover:bg-[#444444] transition"
           >
-            {user?.role === "student" ? "Go to My Dashboard" : "Sign In to Borrow"}
+            {user ? (user.role === "admin" ? "Go to Admin Dashboard" : "Go to My Dashboard") : "Sign In to Borrow"}
           </button>
         </div>
       </div>

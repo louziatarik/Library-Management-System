@@ -1,4 +1,4 @@
-﻿
+
 import { useEffect, useState } from "react";
 import {
   useLocation,
@@ -477,14 +477,9 @@ const handleRegister = async ({
   email,
   password,
   role = "student",
+  adminCode,
 }) => {
-  if (role === "admin") {
-    return {
-      error: "Administrator registration is restricted. Please contact the system administrator.",
-    };
-  }
-
-  if (role !== "student") {
+  if (role !== "student" && role !== "admin") {
     return { error: "Invalid account type." };
   }
 
@@ -493,13 +488,27 @@ const handleRegister = async ({
       fullName,
       email,
       password,
+      role,
+      ...(role === "admin" ? { adminCode } : {}),
     });
 
     setDemoUser(result.user);
-    setLoans(getStudentLoans(result.user.id));
-    setWishlist(getStudentWishlist(result.user.id));
+    setLoans(
+      result.user.role === "student"
+        ? getStudentLoans(result.user.id)
+        : []
+    );
+    setWishlist(
+      result.user.role === "student"
+        ? getStudentWishlist(result.user.id)
+        : []
+    );
 
-    navigate("/student/dashboard");
+    navigate(
+      result.user.role === "admin"
+        ? "/admin/dashboard"
+        : "/student/dashboard"
+    );
 
     return { success: true };
   } catch (error) {
@@ -722,6 +731,7 @@ setLoans((previous) => {
         return (
           <MyLoans
             loans={loans}
+            books={catalogueBooks}
             onReturn={handleReturn}
           />
         );
@@ -793,7 +803,7 @@ setLoans((previous) => {
       onLogin={openRoleSelection}
       onRegister={openCreateAccount}
       user={demoUser}
-      onDashboard={() => navigate("/student/dashboard")}
+      onDashboard={() => navigate(demoUser?.role === "admin" ? "/admin/dashboard" : "/student/dashboard")}
     />
   );
 }
@@ -835,7 +845,7 @@ if (isRoleSelection) {
         onLogin={openRoleSelection}
         onRegister={openCreateAccount}
         user={demoUser}
-        onDashboard={() => navigate("/student/dashboard")}
+        onDashboard={() => navigate(demoUser?.role === "admin" ? "/admin/dashboard" : "/student/dashboard")}
         onViewDetails={(book) =>
           navigate(
             `/explore/books/${book.id}`
@@ -858,7 +868,7 @@ if (isRoleSelection) {
           onLogin={openRoleSelection}
           onRegister={openCreateAccount}
           user={demoUser}
-        onDashboard={() => navigate("/student/dashboard")}
+        onDashboard={() => navigate(demoUser?.role === "admin" ? "/admin/dashboard" : "/student/dashboard")}
         onViewDetails={(book) =>
             navigate(
               `/explore/books/${book.id}`
@@ -948,7 +958,7 @@ if (isRegister) {
     }
 
     return (
-      <div className="min-h-screen bg-[#F7F5F0] flex">
+      <div className="min-h-screen bg-[#F3F5F4] flex">
         <Sidebar
           activePage={studentPage}
           setActivePage={
@@ -987,7 +997,7 @@ if (isRegister) {
     }
 
     return (
-      <div className="min-h-screen bg-[#F7F5F0] flex">
+      <div className="min-h-screen bg-[#F3F5F4] flex">
         <AdminSidebar
           activePage={adminPage}
           setActivePage={
@@ -1125,5 +1135,3 @@ function AdminAccessMessage({
 }
 
 export default App;
-
-

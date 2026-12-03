@@ -90,9 +90,9 @@ function getLoanStatus(loan, today) {
 }
 
 const statusStyles = {
-  Active: "bg-[#FFF5D9] text-[#A66B00]",
+  Active: "bg-[#E5F0E9] text-[#1F6E68]",
   Overdue: "bg-[#FFF0ED] text-[#B45C53]",
-  Returned: "bg-[#F7F5F0] text-[#74695C]"
+  Returned: "bg-[#F3F5F4] text-[#74695C]"
 };
 
 export default function ManageLoans() {
@@ -165,15 +165,15 @@ export default function ManageLoans() {
       title: "Total Loans",
       value: stats.total,
       icon: BookMarked,
-      background: "#FFF1C2",
-      iconColor: "#A66B00"
+      background: "#E5F0E9",
+      iconColor: "#1F6E68"
     },
     {
       title: "Active Loans",
       value: stats.active,
       icon: Clock3,
-      background: "#FCE7A6",
-      iconColor: "#805500"
+      background: "#DCEBE7",
+      iconColor: "#1F6E68"
     },
     {
       title: "Overdue Loans",
@@ -186,8 +186,8 @@ export default function ManageLoans() {
       title: "Returned Loans",
       value: stats.returned,
       icon: CheckCircle2,
-      background: "#FFE5A3",
-      iconColor: "#805500"
+      background: "#DCEBE7",
+      iconColor: "#1F6E68"
     }
   ];
 
@@ -197,21 +197,21 @@ export default function ManageLoans() {
       {/* HEADER */}
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-[#A29A90]">
+          <p className="text-sm text-[#82919A]">
             Administration / Loans
           </p>
 
-          <h1 className="text-3xl font-bold text-[#292929] mt-1">
+          <h1 className="text-3xl font-bold text-[#172B3A] mt-1">
             Manage Loans
           </h1>
 
-          <p className="text-sm text-[#85817B] mt-2">
+          <p className="text-sm text-[#647780] mt-2">
             Track borrowed books, due dates, and returns.
           </p>
         </div>
 
-        <div className="w-14 h-14 bg-[#F5C96A] rounded-2xl flex items-center justify-center">
-          <BookMarked size={27} className="text-[#805500]" />
+        <div className="w-14 h-14 bg-[#2C9B91] rounded-2xl flex items-center justify-center">
+          <BookMarked size={27} className="text-[#1F6E68]" />
         </div>
       </header>
 
@@ -234,11 +234,11 @@ export default function ManageLoans() {
               </div>
 
               <div className="mt-5">
-                <h2 className="text-3xl font-extrabold text-[#292929]">
+                <h2 className="text-3xl font-extrabold text-[#172B3A]">
                   {card.value}
                 </h2>
 
-                <p className="text-sm text-[#625B55] mt-1">
+                <p className="text-sm text-[#526772] mt-1">
                   {card.title}
                 </p>
               </div>
@@ -248,12 +248,12 @@ export default function ManageLoans() {
       </section>
 
       {/* SEARCH AND FILTERS */}
-      <section className="bg-white border border-[#EEEAE4] rounded-[24px] p-5">
+      <section className="bg-white border border-[#DCE5E3] rounded-[24px] p-5">
         <div className="flex flex-col md:flex-row gap-4">
           <div className="relative flex-1">
             <Search
               size={19}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#85817B]"
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#647780]"
             />
 
             <input
@@ -262,7 +262,7 @@ export default function ManageLoans() {
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search books or students..."
               aria-label="Search loans"
-              className="w-full pl-11 pr-4 py-3 bg-[#F7F5F0] rounded-xl outline-none focus:ring-2 focus:ring-[#F5C96A] text-sm"
+              className="w-full pl-11 pr-4 py-3 bg-[#F3F5F4] rounded-xl outline-none focus:ring-2 focus:ring-[#2C9B91] text-sm"
             />
           </div>
 
@@ -270,7 +270,7 @@ export default function ManageLoans() {
             value={statusFilter}
             onChange={(event) => setStatusFilter(event.target.value)}
             aria-label="Filter loans by status"
-            className="px-4 py-3 bg-[#F7F5F0] rounded-xl outline-none focus:ring-2 focus:ring-[#F5C96A] text-sm"
+            className="px-4 py-3 bg-[#F3F5F4] rounded-xl outline-none focus:ring-2 focus:ring-[#2C9B91] text-sm"
           >
             <option value="All">All Loans</option>
             <option value="Active">Active</option>
@@ -281,21 +281,21 @@ export default function ManageLoans() {
       </section>
 
       {/* LOAN TABLE */}
-      <section className="bg-white border border-[#EEEAE4] rounded-[28px] overflow-hidden">
+      <section className="bg-white border border-[#DCE5E3] rounded-[28px] overflow-hidden">
         <div className="p-6 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-bold text-[#292929]">
+          <h2 className="text-lg font-bold text-[#172B3A]">
             Borrowing Records
           </h2>
 
-          <span className="text-sm text-[#85817B]">
+          <span className="text-sm text-[#647780]">
             {filteredLoans.length} records
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left">
-            <thead className="bg-[#FFF8E6]">
-              <tr className="text-xs uppercase tracking-wide text-[#805500]">
+            <thead className="bg-[#EAF3F1]">
+              <tr className="text-xs uppercase tracking-wide text-[#1F6E68]">
                 <th className="px-5 py-4">Book</th>
                 <th className="px-5 py-4">Student</th>
                 <th className="px-5 py-4">Borrowed</th>
@@ -309,35 +309,35 @@ export default function ManageLoans() {
               {filteredLoans.map((loan) => (
                 <tr
                   key={loan.id}
-                  className="border-t border-[#EEEAE4] hover:bg-[#FFFCF3] transition-colors"
+                  className="border-t border-[#DCE5E3] hover:bg-[#F7FAF9] transition-colors"
                 >
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-3 min-w-44">
-                      <div className="w-11 h-12 bg-[#FCE7A6] rounded-xl flex items-center justify-center shrink-0">
-                        <BookOpen size={21} className="text-[#805500]" />
+                      <div className="w-11 h-12 bg-[#DCEBE7] rounded-xl flex items-center justify-center shrink-0">
+                        <BookOpen size={21} className="text-[#1F6E68]" />
                       </div>
 
-                      <span className="text-sm font-semibold text-[#292929]">
+                      <span className="text-sm font-semibold text-[#172B3A]">
                         {loan.book}
                       </span>
                     </div>
                   </td>
 
                   <td className="px-5 py-4">
-                    <p className="text-sm font-semibold text-[#292929]">
+                    <p className="text-sm font-semibold text-[#172B3A]">
                       {loan.student}
                     </p>
 
-                    <p className="text-xs text-[#85817B] mt-1">
+                    <p className="text-xs text-[#647780] mt-1">
                       {loan.studentId}
                     </p>
                   </td>
 
-                  <td className="px-5 py-4 text-sm text-[#625B55] whitespace-nowrap">
+                  <td className="px-5 py-4 text-sm text-[#526772] whitespace-nowrap">
                     {formatDate(loan.borrowedAt)}
                   </td>
 
-                  <td className="px-5 py-4 text-sm text-[#625B55] whitespace-nowrap">
+                  <td className="px-5 py-4 text-sm text-[#526772] whitespace-nowrap">
                     {formatDate(loan.dueAt)}
                   </td>
 
@@ -353,7 +353,7 @@ export default function ManageLoans() {
 
                   <td className="px-5 py-4 text-right">
                     {loan.status === "Returned" ? (
-                      <span className="inline-flex items-center gap-1 text-xs text-[#85817B]">
+                      <span className="inline-flex items-center gap-1 text-xs text-[#647780]">
                         <CheckCircle2 size={15} />
                         Completed
                       </span>
@@ -361,7 +361,7 @@ export default function ManageLoans() {
                       <button
                         type="button"
                         onClick={() => markAsReturned(loan)}
-                        className="inline-flex items-center gap-2 bg-[#FFF5D9] text-[#A66B00] px-3 py-2 rounded-xl text-xs font-semibold hover:bg-[#FCE7A6] whitespace-nowrap transition-colors"
+                        className="inline-flex items-center gap-2 bg-[#E5F0E9] text-[#1F6E68] px-3 py-2 rounded-xl text-xs font-semibold hover:bg-[#DCEBE7] whitespace-nowrap transition-colors"
                       >
                         <RotateCcw size={15} />
                         Mark Returned
@@ -375,7 +375,7 @@ export default function ManageLoans() {
                 <tr>
                   <td
                     colSpan={6}
-                    className="text-center py-12 text-[#85817B]"
+                    className="text-center py-12 text-[#647780]"
                   >
                     No loan records found.
                   </td>
@@ -387,13 +387,13 @@ export default function ManageLoans() {
       </section>
 
       {/* INFORMATION */}
-      <div className="bg-[#FFF8E6] rounded-[20px] p-5 flex items-start gap-3 border border-[#F5E4B5]">
+      <div className="bg-[#EAF3F1] rounded-[20px] p-5 flex items-start gap-3 border border-[#F5E4B5]">
         <Info
           size={20}
-          className="text-[#A66B00] shrink-0 mt-0.5"
+          className="text-[#1F6E68] shrink-0 mt-0.5"
         />
 
-        <p className="text-sm text-[#80652E] leading-relaxed">
+        <p className="text-sm text-[#526F70] leading-relaxed">
           Demo mode: loan records are fictional. Marking a book
           as returned updates this page temporarily, but does
           not update the database or book availability.

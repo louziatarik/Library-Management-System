@@ -26,7 +26,7 @@ export default function AdminSidebar({
   onLogout
 }) {
   return (
-    <aside className="w-64 shrink-0 min-h-screen bg-white border-r border-[#EEEAE4] flex flex-col">
+    <aside className="w-64 shrink-0 min-h-screen bg-[#172B3A] border-r border-[#2B4658] flex flex-col">
 
       {/* LOGO */}
 <div className="px-6 pt-8 pb-10">
@@ -34,19 +34,19 @@ export default function AdminSidebar({
     type="button"
     onClick={onGoHome}
     aria-label="Return to BookNest landing page"
-    className="flex w-full items-center gap-3 rounded-2xl text-left transition-opacity duration-200 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A66B00]"
+    className="flex w-full items-center gap-3 rounded-2xl text-left transition-opacity duration-200 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F6E68]"
   >
-          <div className="w-12 h-12 bg-[#F5C96A] rounded-2xl flex items-center justify-center">
-            <BookOpen size={25} className="text-[#292929]" />
+          <div className="w-12 h-12 bg-[#2C9B91] rounded-2xl flex items-center justify-center">
+            <BookOpen size={25} className="text-white" />
           </div>
 
           <div>
-            <h1 className="text-xl font-extrabold text-[#292929] tracking-tight">
+            <h1 className="text-xl font-extrabold text-white tracking-tight">
               BookNest
-              <span className="text-[#E8B44D]">.</span>
+              <span className="text-[#2C9B91]">.</span>
             </h1>
 
-            <p className="text-[10px] uppercase tracking-[2px] text-[#9B978F] font-bold">
+            <p className="text-[10px] uppercase tracking-[2px] text-[#A9BBC3] font-bold">
               Administration
             </p>
                     </div>
@@ -55,7 +55,7 @@ export default function AdminSidebar({
 
       {/* NAVIGATION */}
       <div className="px-4 flex-1">
-        <p className="px-4 mb-4 text-[11px] font-bold tracking-[2px] text-[#AAA59D] uppercase">
+        <p className="px-4 mb-4 text-[11px] font-bold tracking-[2px] text-[#A9BBC3] uppercase">
           Admin Menu
         </p>
 
@@ -70,8 +70,8 @@ export default function AdminSidebar({
                 onClick={() => setActivePage(item.name)}
                 className={`w-full flex items-center justify-between px-4 py-3.5 rounded-2xl transition-all duration-200 ${
                   isActive
-                    ? "bg-[#F5C96A] text-[#292929] shadow-sm"
-                    : "text-[#85817B] hover:bg-[#F7F5F0] hover:text-[#292929]"
+                    ? "bg-[#2C9B91] text-white shadow-sm"
+                    : "text-[#C2D0D5] hover:bg-[#2B4658] hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -91,39 +91,39 @@ export default function AdminSidebar({
 
       {/* ADMIN INFO */}
       <div className="px-4 pb-5">
-        <div className="bg-[#FFF5D9] rounded-2xl p-4 mb-6">
-          <div className="w-10 h-10 bg-[#F5C96A] rounded-xl flex items-center justify-center mb-3">
-            <ShieldCheck size={22} className="text-[#A66B00]" />
+        <div className="bg-[#E5F0E9] rounded-2xl p-4 mb-6">
+          <div className="w-10 h-10 bg-[#2C9B91] rounded-xl flex items-center justify-center mb-3">
+            <ShieldCheck size={22} className="text-[#1F6E68]" />
           </div>
 
-          <h3 className="text-sm font-bold text-[#292929]">
+          <h3 className="text-sm font-bold text-[#172B3A]">
             Library Management
           </h3>
 
-          <p className="text-xs text-[#777D78] mt-2 leading-relaxed">
+          <p className="text-xs text-[#647780] mt-2 leading-relaxed">
             Manage books, borrowing activity,
             and library members.
           </p>
         </div>
 
         {/* ACCOUNT */}
-        <div className="border-t border-[#EEEAE4] pt-5">
+        <div className="border-t border-[#2B4658] pt-5">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#E8B44D] flex items-center justify-center">
-              <ShieldCheck size={20} className="text-[#805500]" />
+            <div className="w-10 h-10 rounded-xl bg-[#2C9B91] flex items-center justify-center">
+              <ShieldCheck size={20} className="text-[#1F6E68]" />
             </div>
 
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-bold text-[#292929]">
+              <p className="text-sm font-bold text-white">
                 Admin Account
               </p>
 
-              <p className="text-xs text-[#AAA59D]">
+              <p className="text-xs text-[#A9BBC3]">
                 Library Administrator
               </p>
             </div>
 
-            <button type="button" onClick={onLogout} title="Log out" aria-label="Log out" className="text-[#85817B] hover:text-red-600 transition-colors">
+            <button type="button" onClick={onLogout} title="Log out" aria-label="Log out" className="text-[#C2D0D5] hover:text-red-400 transition-colors">
               <LogOut size={18} />
             </button>
           </div>
