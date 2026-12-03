@@ -1,0 +1,24 @@
+# Week 3 – Coordinator Review
+
+**Name:** Aymane Abiaoui  
+**Role:** Project Coordinator
+
+## Responsibilities
+- Coordinated the team and reviewed project requirements.
+- Checked that frontend, backend, database, testing, and documentation tasks were aligned.
+- Reviewed the application against the original requirements.
+
+## Review Findings
+- The application starts successfully.
+- The main pages and available functions were tested.
+- The book catalogue currently displays no books. This issue needs to be checked by the frontend and backend team members.
+- Catalogue data and display must be verified before final submission.
+
+## Team Responsibilities
+- Tarik Louzia: Frontend development and API integration.
+- Nada En-nouissar: Backend, database, and authentication.
+- Abdelhamid El Youssoufi: Testing and documentation.
+- Aymane Abiaoui: Coordination and requirements review.
+
+## Conclusion
+The project is running locally, but the empty catalogue remains an outstanding issue. Final completion should be confirmed after the team resolves and tests it.
