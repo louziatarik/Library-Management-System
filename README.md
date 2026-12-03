@@ -1,378 +1,380 @@
-# \# BookNest – Library Management System
+﻿# BookNest – Library Management System
 
-# 
 
-# \*\*A modern web-based library management system built to simplify book discovery, borrowing, and library administration.\*\*
 
-# 
+**A modern web-based library management system built to simplify book discovery, borrowing, and library administration.**
 
-# BookNest is a full-stack library management application developed as part of the Software Engineering Project Training course by Group 3. It provides an organized platform for students to explore books, manage their borrowing activities, and maintain personal reading lists, while administrators can manage the library's resources and operations through a dedicated dashboard.
 
-# 
 
-# \## Features
+BookNest is a full-stack library management application developed as part of the Software Engineering Project Training course by Group 3. It provides an organized platform for students to explore books, manage their borrowing activities, and maintain personal reading lists, while administrators can manage the library's resources and operations through a dedicated dashboard.
 
-# 
 
-# \### Student Features
 
-# \- \*\*User Authentication:\*\* Account registration, login, and authenticated sessions.
+## Features
 
-# \- \*\*Book Catalogue:\*\* Browse, search, and explore available books.
 
-# \- \*\*Book Details:\*\* View book information, descriptions, categories, and availability.
 
-# \- \*\*Borrowing Management:\*\* View personal loans and borrowing information.
+### Student Features
 
-# \- \*\*Wishlist:\*\* Save books for future reference.
+- **User Authentication:** Account registration, login, and authenticated sessions.
 
-# \- \*\*Profile Management:\*\* Access and manage personal account information.
+- **Book Catalogue:** Browse, search, and explore available books.
 
-# 
+- **Book Details:** View book information, descriptions, categories, and availability.
 
-# \### Administrator Features
+- **Borrowing Management:** View personal loans and borrowing information.
 
-# \- \*\*Admin Dashboard:\*\* Overview of library activities and management functions.
+- **Wishlist:** Save books for future reference.
 
-# \- \*\*Book Management:\*\* Add, view, edit, and remove books.
+- **Profile Management:** Access and manage personal account information.
 
-# \- \*\*Category Management:\*\* Create, update, and organize book categories.
 
-# \- \*\*Loan Management:\*\* Monitor borrowing records and manage loan returns.
 
-# \- \*\*Student Management:\*\* View and manage registered student accounts.
+### Administrator Features
 
-# 
+- **Admin Dashboard:** Overview of library activities and management functions.
 
-# \### Security and Authentication
+- **Book Management:** Add, view, edit, and remove books.
 
-# \- Password hashing using bcryptjs.
+- **Category Management:** Create, update, and organize book categories.
 
-# \- JSON Web Token (JWT)-based authentication.
+- **Loan Management:** Monitor borrowing records and manage loan returns.
 
-# \- Role-based access for students and administrators.
+- **Student Management:** View and manage registered student accounts.
 
-# \- Password recovery functionality with optional email configuration through SMTP.
 
-# 
 
-# \## Technology Stack
+### Security and Authentication
 
-# 
+- Password hashing using bcryptjs.
 
-# | Area | Technologies |
+- JSON Web Token (JWT)-based authentication.
 
-# |---|---|
+- Role-based access for students and administrators.
 
-# | Frontend | React 19, Vite |
+- Password recovery functionality with optional email configuration through SMTP.
 
-# | Styling | Tailwind CSS 4 |
 
-# | Routing | React Router |
 
-# | Icons | Lucide React |
+## Technology Stack
 
-# | Backend | Node.js, Express 5 |
 
-# | Database | SQLite |
 
-# | Authentication | JWT, bcryptjs |
+| Area | Technologies |
 
-# | Email | Nodemailer |
+|---|---|
 
-# | Development Tools | Git, GitHub, npm |
+| Frontend | React 19, Vite |
 
-# 
+| Styling | Tailwind CSS 4 |
 
-# \## Project Structure
+| Routing | React Router |
 
-# 
+| Icons | Lucide React |
 
-# ```text
+| Backend | Node.js, Express 5 |
 
-# Library-Management-System/
+| Database | SQLite |
 
-# │
+| Authentication | JWT, bcryptjs |
 
-# ├── backend/
+| Email | Nodemailer |
 
-# │   ├── server.js
+| Development Tools | Git, GitHub, npm |
 
-# │   ├── db.js
 
-# │   ├── seedBooks.js
 
-# │   ├── package.json
+## Project Structure
 
-# │   └── library.db
 
-# │
 
-# ├── frontend/
+```text
 
-# │   ├── public/
+Library-Management-System/
 
-# │   ├── src/
+│
 
-# │   │   ├── components/
+├── backend/
 
-# │   │   ├── pages/
+│   ├── server.js
 
-# │   │   ├── services/
+│   ├── db.js
 
-# │   │   ├── data/
+│   ├── seedBooks.js
 
-# │   │   └── App.jsx
+│   ├── package.json
 
-# │   ├── package.json
+│   └── library.db
 
-# │   └── index.html
+│
 
-# │
+├── frontend/
 
-# └── README.md
+│   ├── public/
 
-# ```
+│   ├── src/
 
-# 
+│   │   ├── components/
 
-# \## Getting Started
+│   │   ├── pages/
 
-# 
+│   │   ├── services/
 
-# \### Prerequisites
+│   │   ├── data/
 
-# 
+│   │   └── App.jsx
 
-# Make sure the following tools are installed:
+│   ├── package.json
 
-# 
+│   └── index.html
 
-# \- Node.js and npm
+│
 
-# \- Git
+└── README.md
 
-# 
+```
 
-# \### 1. Clone the Repository
 
-# 
 
-# ```bash
+## Getting Started
 
-# git clone https://github.com/louziatarik/Library-Management-System.git
 
-# cd Library-Management-System
 
-# ```
+### Prerequisites
 
-# 
 
-# \### 2. Set Up the Backend
 
-# 
+Make sure the following tools are installed:
 
-# Open a terminal:
 
-# 
 
-# ```bash
+- Node.js and npm
 
-# cd backend
+- Git
 
-# npm install
 
-# ```
 
-# 
+### 1. Clone the Repository
 
-# Create a `.env` file inside the `backend` directory and configure the required environment variables:
 
-# 
 
-# ```env
+```bash
 
-# PORT=3000
+git clone https://github.com/louziatarik/Library-Management-System.git
 
-# FRONTEND\_URL=http://localhost:5173
+cd Library-Management-System
 
-# JWT\_SECRET=replace\_with\_a\_secure\_random\_secret
+```
 
-# ```
 
-# 
 
-# For email-based password recovery, configure the SMTP settings required by the application. Do not commit real credentials or secrets to GitHub.
+### 2. Set Up the Backend
 
-# 
 
-# Start the backend:
 
-# 
+Open a terminal:
 
-# ```bash
 
-# npm start
 
-# ```
+```bash
 
-# 
+cd backend
 
-# The backend should be available at:
+npm install
 
-# 
+```
 
-# `http://localhost:3000`
 
-# 
 
-# \### 3. Set Up the Frontend
+Create a `.env` file inside the `backend` directory and configure the required environment variables:
 
-# 
 
-# Open another terminal from the project root:
 
-# 
+```env
 
-# ```bash
+PORT=3000
 
-# cd frontend
+FRONTEND_URL=http://localhost:5173
 
-# npm install
+JWT_SECRET=replace_with_a_secure_random_secret
 
-# ```
+```
 
-# 
 
-# Create a `.env` file inside the `frontend` directory:
 
-# 
+For email-based password recovery, configure the SMTP settings required by the application. Do not commit real credentials or secrets to GitHub.
 
-# ```env
 
-# VITE\_API\_URL=http://localhost:3000
 
-# ```
+Start the backend:
 
-# 
 
-# Start the frontend development server:
 
-# 
+```bash
 
-# ```bash
+npm start
 
-# npm run dev
+```
 
-# ```
 
-# 
 
-# Open the local address displayed by Vite, normally:
+The backend should be available at:
 
-# 
 
-# `http://localhost:5173`
 
-# 
+`http://localhost:3000`
 
-# \### 4. Build the Frontend
 
-# 
 
-# To generate an optimized production build:
+### 3. Set Up the Frontend
 
-# 
 
-# ```bash
 
-# npm run build
+Open another terminal from the project root:
 
-# ```
 
-# 
 
-# The generated files will be placed in the `frontend/dist` directory.
+```bash
 
-# 
+cd frontend
 
-# \## Database
+npm install
 
-# 
+```
 
-# BookNest uses SQLite to store application data, including user accounts, books, and borrowing records.
 
-# 
 
-# The backend database is managed through the application's database module.
+Create a `.env` file inside the `frontend` directory:
 
-# 
 
-# A sample book seeding script is also included:
 
-# 
+```env
 
-# ```bash
+VITE_API_URL=http://localhost:3000
 
-# node seedBooks.js
+```
 
-# ```
 
-# 
 
-# Run this command from the `backend` directory only when you intentionally want to add the sample book records. The script skips books that already exist.
+Start the frontend development server:
 
-# 
 
-# \## Screenshots
 
-# 
+```bash
 
-# Screenshots of the application's main interfaces will be added here, including:
+npm run dev
 
-# 
+```
 
-# \- Student Dashboard
 
-# \- Book Catalogue
 
-# \- Book Details
+Open the local address displayed by Vite, normally:
 
-# \- My Loans
 
-# \- Wishlist
 
-# \- Administrator Dashboard
+`http://localhost:5173`
 
-# \- Manage Books
 
-# \- Manage Categories
 
-# \- Manage Loans
+### 4. Build the Frontend
 
-# \- Manage Students
 
-# 
 
-# \## Development Team
+To generate an optimized production build:
 
-# 
 
-# \*\*Group 3 – Software Engineering Project Training\*\*
 
-# 
+```bash
 
-# Developed as an academic full-stack web application project.
+npm run build
 
-# 
+```
 
-# \*\*Repository:\*\* \[Library-Management-System](https://github.com/louziatarik/Library-Management-System)
 
-# 
 
-# \---
+The generated files will be placed in the `frontend/dist` directory.
 
-# 
 
-# \*BookNest – Making library management simpler and more accessible.\*
+
+## Database
+
+
+
+BookNest uses SQLite to store application data, including user accounts, books, and borrowing records.
+
+
+
+The backend database is managed through the application's database module.
+
+
+
+A sample book seeding script is also included:
+
+
+
+```bash
+
+node seedBooks.js
+
+```
+
+
+
+Run this command from the `backend` directory only when you intentionally want to add the sample book records. The script skips books that already exist.
+
+
+
+## Screenshots
+
+
+
+Screenshots of the application's main interfaces will be added here, including:
+
+
+
+- Student Dashboard
+
+- Book Catalogue
+
+- Book Details
+
+- My Loans
+
+- Wishlist
+
+- Administrator Dashboard
+
+- Manage Books
+
+- Manage Categories
+
+- Manage Loans
+
+- Manage Students
+
+
+
+## Development Team
+
+
+
+**Group 3 – Software Engineering Project Training**
+
+
+
+Developed as an academic full-stack web application project.
+
+
+
+**Repository:** [Library-Management-System](https://github.com/louziatarik/Library-Management-System)
+
+
+
+---
+
+
+
+*BookNest – Making library management simpler and more accessible.*
+
+
 
